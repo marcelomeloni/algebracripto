@@ -24,6 +24,25 @@ class EVMGenerator(KeyGeneratorStrategy):
 
 class SolanaGenerator(KeyGeneratorStrategy):
     """Generates Solana compatible keys (Ed25519)."""
+    
+    @staticmethod
+    def _base58_encode(b: bytes) -> str:
+        B58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+        n = int.from_bytes(b, "big")
+        res = []
+        while n > 0:
+            n, r = divmod(n, 58)
+            res.append(B58_ALPHABET[r])
+        res = "".join(reversed(res))
+        
+        pad = 0
+        for byte in b:
+            if byte == 0:
+                pad += 1
+            else:
+                break
+        return (B58_ALPHABET[0] * pad) + res
+
     def generate(self, seed: bytes) -> WalletKeys:
         priv_key = ed25519.Ed25519PrivateKey.from_private_bytes(seed)
         pub_key = priv_key.public_key()
@@ -36,9 +55,15 @@ class SolanaGenerator(KeyGeneratorStrategy):
             encoding=serialization.Encoding.Raw,
             format=serialization.PublicFormat.Raw
         )
+        
+        # As carteiras Solana (como a Phantom) exigem as chaves em formato Base58
+        # A Private Key no ecossistema Solana é a junção de raw_priv + raw_pub (64 bytes)
+        solana_priv_base58 = self._base58_encode(raw_priv + raw_pub)
+        solana_pub_base58 = self._base58_encode(raw_pub)
+        
         return WalletKeys(
-            private_key=raw_priv.hex(),
-            public_key=raw_pub.hex(),
+            private_key=solana_priv_base58,
+            public_key=solana_pub_base58,
             network=Network.SOLANA.value
         )
 
