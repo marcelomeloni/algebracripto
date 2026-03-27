@@ -1,0 +1,4 @@
+ecdsa>=0.18.0
+cryptography>=41.0.0
+matplotlib>=3.7.0
+numpy>=1.24.0

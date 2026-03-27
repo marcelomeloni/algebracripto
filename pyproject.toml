@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "algebracripto"
+version = "0.1.0"
+authors = [
+  { name="Marcelo", email="seu_email@example.com" },
+]
+description = "Gerador de carteiras cripto determinísticas baseadas em funções algébricas."
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Security :: Cryptography",
+]
+dependencies = [
+    "ecdsa>=0.18.0",
+    "cryptography>=41.0.0"
+]
+
+[project.optional-dependencies]
+visualizer = [
+    "matplotlib>=3.7.0",
+    "numpy>=1.24.0"
+]
+[project.urls]
+"Homepage" = "https://github.com/seu-usuario/algebracripto"
+"Bug Tracker" = "https://github.com/seu-usuario/algebracripto/issues"

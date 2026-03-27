@@ -1,0 +1,19 @@
+Metadata-Version: 2.4
+Name: algebracripto
+Version: 0.1.0
+Summary: Gerador de carteiras cripto determinísticas baseadas em funções algébricas.
+Author-email: Marcelo <seu_email@example.com>
+Project-URL: Homepage, https://github.com/seu-usuario/algebracripto
+Project-URL: Bug Tracker, https://github.com/seu-usuario/algebracripto/issues
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Topic :: Security :: Cryptography
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: ecdsa>=0.18.0
+Requires-Dist: cryptography>=41.0.0
+Requires-Dist: matplotlib>=3.7.0
+Requires-Dist: numpy>=1.24.0
+Dynamic: license-file
