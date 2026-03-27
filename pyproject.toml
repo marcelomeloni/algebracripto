@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "algebracripto"
 version = "0.1.0"
 authors = [
-  { name="Marcelo", email="seu_email@example.com" },
+  { name="Marcelo Meloni" },
 ]
 description = "Gerador de carteiras cripto determinísticas baseadas em funções algébricas."
 readme = "README.md"
@@ -28,5 +28,5 @@ visualizer = [
     "numpy>=1.24.0"
 ]
 [project.urls]
-"Homepage" = "https://github.com/seu-usuario/algebracripto"
-"Bug Tracker" = "https://github.com/seu-usuario/algebracripto/issues"
+"Homepage" = "https://github.com/marcelomeloni/algebracripto"
+"Bug Tracker" = "https://github.com/marcelomeloni/algebracripto/issues"
